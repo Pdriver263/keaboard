@@ -1,8 +1,8 @@
 const Customer = require("../models/customerModel");
 
 /**
- * Search for customers by Airway Bill Number
- * @route GET /api/customers/search/:airwayBillNumber
+ * 
+ * @route GET /api/customers
  */
 exports.searchCustomers = async (req, res) => {
     const { airwayBillNumber } = req.params;

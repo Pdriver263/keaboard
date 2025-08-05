@@ -1,6 +1,6 @@
-const Bill = require("../models/BillModel"); // ✅ মডেল ইমপোর্ট করা হয়েছে
+const Bill = require("../models/BillModel"); // ✅ 
 
-// Create a bill
+
 exports.createBill = async (req, res) => {
   try {
     const newBill = new Bill(req.body);
@@ -21,7 +21,7 @@ exports.getAllBills = async (req, res) => {
   }
 };
 
-// Update a bill
+
 exports.updateBill = async (req, res) => {
   try {
     const updatedBill = await Bill.findByIdAndUpdate(req.params.id, req.body, {
@@ -34,7 +34,7 @@ exports.updateBill = async (req, res) => {
   }
 };
 
-// Delete a bill
+
 exports.deleteBill = async (req, res) => {
   try {
     const deletedBill = await Bill.findByIdAndDelete(req.params.id);

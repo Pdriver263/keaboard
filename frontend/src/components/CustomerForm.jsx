@@ -5,13 +5,13 @@ import axios from "axios";
 import "./CustomerForm.css";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import API_URL from "../config"; // ✅ সঠিক ইম্পোর্ট
+import API_URL from "../config"; // 
 
 const TrackingForm = () => {
   const { auth, setAuth } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  // Redirect to login if not authenticated
+  
   useEffect(() => {
     if (!auth) {
       navigate("/login");
@@ -29,7 +29,7 @@ const TrackingForm = () => {
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
-  // Handle form input changes
+  
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
@@ -38,15 +38,15 @@ const TrackingForm = () => {
     }));
   };
 
-  // Handle form submission
+  
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!auth) {
-      navigate("/login"); // লগিন না থাকলে রিডাইরেক্ট
+      navigate("/login"); 
       return;
     }
 
-    // Validate required fields
+    
     if (
       !formData.airwayBillNumber ||
       !formData.deliveryDate ||
@@ -56,17 +56,17 @@ const TrackingForm = () => {
     ) {
       toast.configure();
       setErrorMessage("All fields are required.");
-      toast.error("All fields are required."); // Toastify এর মাধ্যমে এরর মেসেজ দেখান
+      toast.error("All fields are required."); //
       return;
     }
 
     try {
-      // ✅ API_URL ব্যবহার করে এন্ডপয়েন্ট কল করুন
+      // 
       await axios.post(`${API_URL}/api/customers`, formData);
       setSuccessMessage("Tracking information submitted successfully!");
-      toast.success("Tracking information submitted successfully!"); // Toastify এর মাধ্যমে সাফল্য মেসেজ দেখান
+      toast.success("Tracking information submitted successfully!"); // 
 
-      // Clear only Air Way Bill Number
+      
       setFormData((prevData) => ({
         ...prevData,
         airwayBillNumber: "",
@@ -74,18 +74,18 @@ const TrackingForm = () => {
 
       const timer = setTimeout(() => {
         setSuccessMessage("");
-      }, 5000); // Clear success message after 5 seconds
+      }, 5000); 
 
-      return () => clearTimeout(timer); // Cleanup the timer
+      return () => clearTimeout(timer);
     } catch (err) {
       setErrorMessage(
         err.response?.data?.message || "Failed to submit tracking information."
       );
-      toast.error("Failed to submit tracking information."); // Toastify এর মাধ্যমে এরর মেসেজ দেখান
+      toast.error("Failed to submit tracking information."); 
     }
   };
 
-  // Handle form reset (clear all fields)
+  
   const handleReset = () => {
     setFormData({
       airwayBillNumber: "",
@@ -100,8 +100,8 @@ const TrackingForm = () => {
 
   // Handle logout
   const handleLogout = () => {
-    setAuth(false); // লগআউট স্টেট আপডেট করুন
-    navigate("/login"); // লগিন পেজে রিডাইরেক্ট করুন
+    setAuth(false); 
+    navigate("/login"); 
   };
 
   return (
