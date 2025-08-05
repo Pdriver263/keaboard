@@ -10,13 +10,13 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 4001;
-const MONGO_URI = process.env.MONGO_URI || "mongodb+srv://mern:gpGPSjUAqIaazWFi@cluster7.gynar.mongodb.net/sample_mflix?retryWrites=true&w=majority&appName=Cluster7";
+const MONGO_URI = process.env.MONGO_URI || "localhost:27017/yourdbname"; 
 
 
 const allowedOrigins = [
-  'https://honor-ten.vercel.app',
-  'https://honor-drivers-projects-26b58ed7.vercel.app',
+
   'http://localhost:3000'
+
 ];
 
 app.use(cors({
